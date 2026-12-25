@@ -6,7 +6,6 @@ import {
   ListFilterIcon,
   LockKeyIcon,
   PulseCheckIcon,
-  ShieldCheckIcon,
 } from "./Icons";
 import { HomeTab, type DnsServerItem, type OverviewStats } from "./HomeTab";
 import { TestTab } from "./TestTab";
@@ -94,9 +93,13 @@ export function BersihGuardApp({
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-md items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-emerald-400">
-              <ShieldCheckIcon className="w-4 h-4" />
-            </div>
+            <img
+              src="/icon.svg"
+              alt="Logo Keamanan BersihGuard"
+              width={34}
+              height={34}
+              className="h-8.5 w-8.5 rounded-xl shrink-0"
+            />
             <div>
               <span className="text-sm font-bold tracking-tight text-slate-900">
                 BersihGuard

@@ -110,11 +110,15 @@ Semua tabel menggunakan nama jamak/jelas tanpa singkatan membingungkan:
 
 ## ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 
-- **Status Proyek:** Tahap Perancangan PRD (Belum ada kode yang ditulis).
-- **Arsitektur Aktif:** Next.js App Router + Tailwind CSS + Drizzle ORM + Neon PostgreSQL (`aws-ap-southeast-1` Singapore).
-- **Skema Database Terkini:** `dns_servers`, `filter_domains`, `protection_checks` (belum di-push ke Neon).
+- **Status Proyek:** Live di Production (`https://bersihguard.vercel.app`).
+- **Arsitektur Aktif:** Next.js 16.5.3 (App Router, `cacheComponents: true`) + Tailwind CSS + Drizzle ORM + Neon PostgreSQL (`gentle-recipe-74374032`, region `aws-ap-southeast-1` Singapore, akun `petroprabubangkit@gmail.com`).
+- **Repository & Hosting:** GitHub `https://github.com/mafdndapk-sys/bersihguard` (Public) & Vercel `https://bersihguard.vercel.app`.
+- **Skema Database Terkini:** `dns_servers`, `filter_domains`, `protection_checks` (sudah di-push ke Neon Singapore).
 - **Logika Bisnis Berlaku:**
-  - Pengguna umum tidak perlu login; Admin menggunakan `ADMIN_PIN`.
-  - Penomoran otomatis `DNS-YYYYMM-XXX`, `DOM-YYYYMM-XXX`, `CHK-YYYYMM-XXX`.
+  - Pengguna umum tidak perlu login; Admin menggunakan `ADMIN_PIN` (cookie `HttpOnly` bertanda tangan HMAC-SHA256, default `123456` di `.env.local` & Vercel Env).
+  - Penomoran otomatis `DNS-YYYYMM-XXX`, `DOM-YYYYMM-XXX`, `CHK-YYYYMM-XXX` menggunakan `MAX + 1` per periode `YYYYMM`.
+  - Search, filter kategori, dan pagination `/api/domains` dieksekusi murni di backend PostgreSQL, dipadukan dengan client-side in-memory cache dan invalidasi otomatis saat mutasi Admin.
+  - **Preferensi Alur Revisi Pengguna:** Untuk revisi selanjutnya, langsung terapkan tanpa meminta konfirmasi `OKE TERAPKAN` terlebih dahulu.
 - **Log Pembaruan Resmi:**
-  - *(Belum ada revisi — Blueprint awal).*
+  - **2026-12-25 (Revisi Logo PWA):** Pembaruan logo keamanan (perisai + gembok Deep Navy & Emerald), penambahan ikon PNG `192x192`, `512x512`, `maskable 512x512`, `icon.png`, `apple-icon.png`, pembaruan `manifest.ts`, `layout.tsx`, dan header `BersihGuardApp.tsx` agar logo tampil di layar utama Android setelah di-install.
+  - **2026-12-25:** Setup awal Next.js + Neon Singapore + Drizzle ORM, implementasi UI Mobile-First PWA (`Beranda`, `Tes`, `Filter`, `Admin`), push GitHub, dan deploy production ke `https://bersihguard.vercel.app`.
