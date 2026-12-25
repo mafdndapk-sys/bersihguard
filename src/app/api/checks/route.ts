@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { protectionChecksTable } from "@/db/schema";
 import { generateNextCode } from "@/lib/id-generator";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { sanitizeText } from "@/lib/validators";
 
 const VALID_STATUSES = ["protected", "partial", "unprotected"] as const;
@@ -32,6 +33,22 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const ip = getClientIp(request.headers);
+  const limit = checkRateLimit(`checks-post:${ip}`, {
+    maxAttempts: 10,
+    windowMs: 60 * 1000,
+    blockMs: 2 * 60 * 1000,
+  });
+
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        error: `Terlalu sering menjalankan tes. Tunggu ${limit.retryAfterSec} detik.`,
+      },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = (await request.json()) as {
       status?: string;

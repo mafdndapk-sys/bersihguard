@@ -120,5 +120,10 @@ Semua tabel menggunakan nama jamak/jelas tanpa singkatan membingungkan:
   - Search, filter kategori, dan pagination `/api/domains` dieksekusi murni di backend PostgreSQL, dipadukan dengan client-side in-memory cache dan invalidasi otomatis saat mutasi Admin.
   - **Preferensi Alur Revisi Pengguna:** Untuk revisi selanjutnya, langsung terapkan tanpa meminta konfirmasi `OKE TERAPKAN` terlebih dahulu.
 - **Log Pembaruan Resmi:**
+  - **2026-12-25 (Revisi Keamanan, Kecepatan HP, Cache & Info Pengembang):**
+    - Penambahan HTTP Security Headers (`CSP`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `HSTS`, `Permissions-Policy`, `Referrer-Policy`) di `next.config.ts`.
+    - Penambahan Rate Limiting & Brute-Force Lockout (`src/lib/rate-limit.ts`) di `POST /api/admin/session` (maks 5x percobaan/menit, blokir 5 menit) dan `POST /api/checks`, serta penghapusan fallback secret di `src/lib/admin-auth.ts`.
+    - Penambahan fitur **Kecepatan & Cache HP** (`GET /api/ping` + `TestTab.tsx`) untuk ukur latensi jaringan HP, pembersih cache aplikasi BersihGuard, dan panduan hapus cache aplikasi Android.
+    - Penambahan footer **Info Pengembang** di `BersihGuardApp.tsx`.
   - **2026-12-25 (Revisi Logo PWA):** Pembaruan logo keamanan (perisai + gembok Deep Navy & Emerald), penambahan ikon PNG `192x192`, `512x512`, `maskable 512x512`, `icon.png`, `apple-icon.png`, pembaruan `manifest.ts`, `layout.tsx`, dan header `BersihGuardApp.tsx` agar logo tampil di layar utama Android setelah di-install.
   - **2026-12-25:** Setup awal Next.js + Neon Singapore + Drizzle ORM, implementasi UI Mobile-First PWA (`Beranda`, `Tes`, `Filter`, `Admin`), push GitHub, dan deploy production ke `https://bersihguard.vercel.app`.

@@ -131,6 +131,7 @@ export function BersihGuardApp({
         {activeTab === "test" && (
           <TestTab
             onCheckSaved={() => void refreshOverview()}
+            onClearMemoryCache={handleInvalidateAll}
             onToast={showToast}
           />
         )}
@@ -149,6 +150,20 @@ export function BersihGuardApp({
             onToast={showToast}
           />
         )}
+
+        {/* Info Pengembang */}
+        <footer className="mt-6 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-center shadow-2xs">
+          <p className="text-xs font-semibold text-slate-800">
+            BersihGuard • Keamanan &amp; Blokir Iklan Android
+          </p>
+          <p className="mt-0.5 text-[11px] text-slate-500">
+            Dikembangkan oleh{" "}
+            <span className="font-semibold text-slate-700">
+              Petro Prabu Bangkit
+            </span>{" "}
+            • Dilindungi Enkripsi &amp; Rate-Limit
+          </p>
+        </footer>
       </main>
 
       {/* Floating Custom Toast */}

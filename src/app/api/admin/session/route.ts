@@ -5,6 +5,11 @@ import {
   isAdminAuthenticated,
   verifyPin,
 } from "@/lib/admin-auth";
+import {
+  checkRateLimit,
+  getClientIp,
+  resetRateLimit,
+} from "@/lib/rate-limit";
 
 export async function GET() {
   const authenticated = await isAdminAuthenticated();
@@ -12,6 +17,24 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const ip = getClientIp(request.headers);
+  const rateKey = `admin-login:${ip}`;
+
+  const limit = checkRateLimit(rateKey, {
+    maxAttempts: 5,
+    windowMs: 60 * 1000,
+    blockMs: 5 * 60 * 1000,
+  });
+
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        error: `Terlalu banyak percobaan PIN. Coba lagi dalam ${limit.retryAfterSec} detik.`,
+      },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = (await request.json()) as { pin?: string };
     const pin = typeof body.pin === "string" ? body.pin : "";
@@ -23,6 +46,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    resetRateLimit(rateKey);
     const token = createSessionToken();
     const response = NextResponse.json({ authenticated: true });
     response.cookies.set(getAdminCookieName(), token, {
@@ -30,7 +54,7 @@ export async function POST(request: NextRequest) {
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",
-      maxAge: 60 * 60 * 24,
+      maxAge: 60 * 60 * 12,
     });
 
     return response;

@@ -4,12 +4,16 @@ import { cookies } from "next/headers";
 const COOKIE_NAME = "bersihguard_admin_session";
 
 function getAdminPin(): string {
-  return process.env.ADMIN_PIN || "";
+  return process.env.ADMIN_PIN?.trim() || "";
 }
 
-function getSigningSecret(): string {
-  const base = process.env.ADMIN_PIN || process.env.DATABASE_URL || "bersihguard-fallback";
-  return createHmac("sha256", "bersihguard-session-salt").update(base).digest("hex");
+function getSigningSecret(): string | null {
+  const pin = getAdminPin();
+  if (!pin) return null;
+  const dbHint = process.env.DATABASE_URL || "";
+  return createHmac("sha256", "bersihguard-session-salt-v2")
+    .update(`${pin}:${dbHint}`)
+    .digest("hex");
 }
 
 export function verifyPin(inputPin: string): boolean {
@@ -17,19 +21,25 @@ export function verifyPin(inputPin: string): boolean {
   if (!expected || !inputPin) return false;
 
   const a = Buffer.from(inputPin.trim(), "utf8");
-  const b = Buffer.from(expected.trim(), "utf8");
+  const b = Buffer.from(expected, "utf8");
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
 }
 
 export function createSessionToken(): string {
+  const secret = getSigningSecret();
+  if (!secret) {
+    throw new Error("ADMIN_PIN belum dikonfigurasi.");
+  }
   const issuedAt = String(Date.now());
-  const sig = createHmac("sha256", getSigningSecret()).update(issuedAt).digest("hex");
+  const sig = createHmac("sha256", secret).update(issuedAt).digest("hex");
   return `${issuedAt}.${sig}`;
 }
 
 export function verifySessionToken(token: string | undefined): boolean {
-  if (!token || !getAdminPin()) return false;
+  const secret = getSigningSecret();
+  if (!token || !secret) return false;
+
   const parts = token.split(".");
   if (parts.length !== 2) return false;
 
@@ -37,10 +47,10 @@ export function verifySessionToken(token: string | undefined): boolean {
   const issuedMs = Number.parseInt(issuedAt, 10);
   if (Number.isNaN(issuedMs)) return false;
 
-  // Sesi berlaku 24 jam
-  if (Date.now() - issuedMs > 24 * 60 * 60 * 1000) return false;
+  // Sesi berlaku maksimal 12 jam
+  if (Date.now() - issuedMs > 12 * 60 * 60 * 1000) return false;
 
-  const expectedSig = createHmac("sha256", getSigningSecret())
+  const expectedSig = createHmac("sha256", secret)
     .update(issuedAt)
     .digest("hex");
 
