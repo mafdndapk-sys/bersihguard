@@ -89,21 +89,29 @@ export function FilterTab({
     return () => {
       cancelled = true;
     };
-  }, [requestKey, debouncedQuery, category, page, cachedKey, cachedData, onCacheUpdate]);
+  }, [
+    requestKey,
+    debouncedQuery,
+    category,
+    page,
+    cachedKey,
+    cachedData,
+    onCacheUpdate,
+  ]);
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-3">
+      <section className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-sm space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/25">
               <ListFilterIcon className="w-4 h-4" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-slate-900">
+              <h1 className="text-base font-bold text-white">
                 Kamus &amp; Filter Domain
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 Total {activeData?.total ?? 0} aturan tersimpan di database
               </p>
             </div>
@@ -114,16 +122,16 @@ export function FilterTab({
         <div className="grid grid-cols-2 gap-2">
           <a
             href="/api/domains/export?format=adguard"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-100"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-[#0B1120] px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-800"
           >
-            <DownloadIcon className="w-3.5 h-3.5" />
+            <DownloadIcon className="w-3.5 h-3.5 text-amber-400" />
             Unduh AdGuard (.txt)
           </a>
           <a
             href="/api/domains/export?format=hosts"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-100"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-[#0B1120] px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-800"
           >
-            <DownloadIcon className="w-3.5 h-3.5" />
+            <DownloadIcon className="w-3.5 h-3.5 text-amber-400" />
             Unduh Hosts (.txt)
           </a>
         </div>
@@ -136,7 +144,7 @@ export function FilterTab({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari domain iklan atau keterangan..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-slate-800 bg-[#0B1120] py-2.5 pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none"
           />
         </div>
 
@@ -152,8 +160,8 @@ export function FilterTab({
               }}
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
                 category === cat.key
-                  ? "bg-slate-900 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-amber-400 text-slate-950"
+                  : "bg-[#0B1120] text-slate-300 border border-slate-800 hover:border-slate-700"
               }`}
             >
               {cat.label}
@@ -164,11 +172,11 @@ export function FilterTab({
         {/* List Domain (Wrap rapi, anti terpotong) */}
         {loading && !activeData ? (
           <div className="space-y-2 pt-1">
-            <div className="h-14 animate-pulse rounded-xl bg-slate-100" />
-            <div className="h-14 animate-pulse rounded-xl bg-slate-100" />
+            <div className="h-14 animate-pulse rounded-xl bg-slate-800" />
+            <div className="h-14 animate-pulse rounded-xl bg-slate-800" />
           </div>
         ) : !activeData || activeData.items.length === 0 ? (
-          <div className="rounded-xl bg-slate-50 p-6 text-center text-xs text-slate-500">
+          <div className="rounded-xl bg-[#0B1120] border border-slate-800 p-6 text-center text-xs text-slate-400">
             Tidak ada domain yang cocok dengan pencarian Anda.
           </div>
         ) : (
@@ -176,22 +184,22 @@ export function FilterTab({
             {activeData.items.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:bg-slate-50/70"
+                className="rounded-xl border border-slate-800 bg-[#0B1120] p-3 transition-colors hover:border-slate-700"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-mono text-xs font-bold text-slate-900 break-all">
+                    <p className="font-mono text-xs font-bold text-slate-100 break-all">
                       {item.domain}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-[11px] text-slate-400">
                       {item.notes}
                     </p>
                   </div>
                   <span
                     className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase ${
                       item.ruleType === "allow"
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-slate-100 text-slate-700"
+                        ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/25"
+                        : "bg-slate-800 text-slate-300 border border-slate-700"
                     }`}
                   >
                     {item.ruleType === "allow" ? "Izin" : item.category}
@@ -204,16 +212,16 @@ export function FilterTab({
 
         {/* Pagination */}
         {activeData && activeData.totalPages > 1 && (
-          <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+          <div className="flex items-center justify-between pt-2 border-t border-slate-800">
             <button
               type="button"
               disabled={page <= 1 || loading}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 disabled:opacity-40 hover:bg-slate-50"
+              className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 disabled:opacity-40 hover:bg-slate-800"
             >
               Sebelumnya
             </button>
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-xs font-medium text-slate-400">
               Hal {activeData.page} / {activeData.totalPages}
             </span>
             <button
@@ -222,7 +230,7 @@ export function FilterTab({
               onClick={() =>
                 setPage((p) => Math.min(activeData.totalPages, p + 1))
               }
-              className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 disabled:opacity-40 hover:bg-slate-50"
+              className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 disabled:opacity-40 hover:bg-slate-800"
             >
               Berikutnya
             </button>

@@ -55,7 +55,7 @@ export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh bg-slate-50 flex items-center justify-center p-6 text-xs font-medium text-slate-500">
+        <div className="min-h-dvh bg-[#090E17] flex items-center justify-center p-6 text-xs font-medium text-slate-400">
           Memuat BersihGuard...
         </div>
       }

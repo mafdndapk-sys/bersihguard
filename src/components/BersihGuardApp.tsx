@@ -19,6 +19,41 @@ interface BersihGuardAppProps {
   initialStats: OverviewStats;
 }
 
+const NAV_ITEMS = [
+  {
+    id: "home" as const,
+    label: "Beranda",
+    Icon: HomeIcon,
+    activeColor: "text-emerald-300 bg-emerald-500/15 border-emerald-500/30",
+    idleColor: "text-emerald-400/70 hover:text-emerald-300",
+    iconGlow: "drop-shadow-[0_0_6px_rgba(52,211,153,0.45)]",
+  },
+  {
+    id: "test" as const,
+    label: "Tes",
+    Icon: PulseCheckIcon,
+    activeColor: "text-sky-300 bg-sky-500/15 border-sky-500/30",
+    idleColor: "text-sky-400/70 hover:text-sky-300",
+    iconGlow: "drop-shadow-[0_0_6px_rgba(56,189,248,0.45)]",
+  },
+  {
+    id: "filter" as const,
+    label: "Filter",
+    Icon: ListFilterIcon,
+    activeColor: "text-amber-300 bg-amber-500/15 border-amber-500/30",
+    idleColor: "text-amber-400/70 hover:text-amber-300",
+    iconGlow: "drop-shadow-[0_0_6px_rgba(251,191,36,0.45)]",
+  },
+  {
+    id: "admin" as const,
+    label: "Admin",
+    Icon: LockKeyIcon,
+    activeColor: "text-violet-300 bg-violet-500/15 border-violet-500/30",
+    idleColor: "text-violet-400/70 hover:text-violet-300",
+    iconGlow: "drop-shadow-[0_0_6px_rgba(167,139,250,0.45)]",
+  },
+];
+
 export function BersihGuardApp({
   initialDnsServers,
   initialStats,
@@ -26,7 +61,8 @@ export function BersihGuardApp({
   const [activeTab, setActiveTab] = useState<NavTab>("home");
 
   // Client-side in-memory cache untuk perpindahan menu instan
-  const [dnsServers, setDnsServers] = useState<DnsServerItem[]>(initialDnsServers);
+  const [dnsServers, setDnsServers] =
+    useState<DnsServerItem[]>(initialDnsServers);
   const [stats, setStats] = useState<OverviewStats>(initialStats);
   const [loadingOverview, setLoadingOverview] = useState(false);
 
@@ -88,9 +124,9 @@ export function BersihGuardApp({
   }, [refreshOverview]);
 
   return (
-    <div className="min-h-dvh bg-slate-50 text-slate-900 pb-24">
+    <div className="min-h-dvh bg-[#090E17] text-slate-100 pb-24">
       {/* Top App Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0B1120]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-md items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
             <img
@@ -98,19 +134,20 @@ export function BersihGuardApp({
               alt="Logo Keamanan BersihGuard"
               width={34}
               height={34}
-              className="h-8.5 w-8.5 rounded-xl shrink-0"
+              className="h-8.5 w-8.5 rounded-xl shrink-0 ring-1 ring-emerald-500/30"
             />
             <div>
-              <span className="text-sm font-bold tracking-tight text-slate-900">
+              <span className="text-sm font-bold tracking-tight text-white">
                 BersihGuard
               </span>
-              <span className="block text-[10px] font-medium text-slate-500">
-                Pemblokir Iklan Android
+              <span className="block text-[10px] font-medium text-slate-400">
+                Keamanan &amp; Blokir Iklan
               </span>
             </div>
           </div>
-          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 border border-emerald-200/60">
-            Versi Ringan
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-400 border border-emerald-500/25">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Proteksi Aktif
           </span>
         </div>
       </header>
@@ -145,22 +182,17 @@ export function BersihGuardApp({
         )}
 
         {activeTab === "admin" && (
-          <AdminTab
-            onMutateData={handleInvalidateAll}
-            onToast={showToast}
-          />
+          <AdminTab onMutateData={handleInvalidateAll} onToast={showToast} />
         )}
 
         {/* Info Pengembang */}
-        <footer className="mt-6 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-center shadow-2xs">
-          <p className="text-xs font-semibold text-slate-800">
+        <footer className="mt-6 rounded-2xl border border-slate-800/80 bg-[#111827] px-4 py-3 text-center">
+          <p className="text-xs font-semibold text-slate-200">
             BersihGuard • Keamanan &amp; Blokir Iklan Android
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-400">
             Dikembangkan oleh{" "}
-            <span className="font-semibold text-slate-700">
-              Petro Prabu Bangkit
-            </span>{" "}
+            <span className="font-semibold text-emerald-400">Paul D&amp;D</span>{" "}
             • Dilindungi Enkripsi &amp; Rate-Limit
           </p>
         </footer>
@@ -170,8 +202,10 @@ export function BersihGuardApp({
       {toast && (
         <div className="fixed bottom-20 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2">
           <div
-            className={`rounded-xl px-4 py-3 text-xs font-semibold text-white shadow-lg transition-all ${
-              toast.type === "error" ? "bg-rose-600" : "bg-slate-900"
+            className={`rounded-xl px-4 py-3 text-xs font-semibold text-white shadow-xl border transition-all ${
+              toast.type === "error"
+                ? "bg-rose-950/95 border-rose-500/40 text-rose-100"
+                : "bg-slate-900/95 border-emerald-500/40 text-emerald-100"
             }`}
           >
             {toast.message}
@@ -179,33 +213,26 @@ export function BersihGuardApp({
         </div>
       )}
 
-      {/* Fixed Bottom Navigation (Mobile-First Thumb Zone) */}
+      {/* Fixed Bottom Navigation (Vibrant Security Icons) */}
       <nav
         aria-label="Navigasi utama"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800/90 bg-[#0B1120]/95 backdrop-blur-md"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 px-2 py-1.5">
-          {(
-            [
-              { id: "home", label: "Beranda", Icon: HomeIcon },
-              { id: "test", label: "Tes", Icon: PulseCheckIcon },
-              { id: "filter", label: "Filter", Icon: ListFilterIcon },
-              { id: "admin", label: "Admin", Icon: LockKeyIcon },
-            ] as const
-          ).map(({ id, label, Icon }) => {
+        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 px-2 py-1.5">
+          {NAV_ITEMS.map(({ id, label, Icon, activeColor, idleColor, iconGlow }) => {
             const active = activeTab === id;
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold transition-all duration-200 ${
+                className={`flex flex-col items-center justify-center gap-1 rounded-xl border py-1.5 text-[11px] font-semibold transition-all duration-200 ${
                   active
-                    ? "text-emerald-700 bg-emerald-50/80"
-                    : "text-slate-500 hover:text-slate-900"
+                    ? activeColor
+                    : `border-transparent ${idleColor}`
                 }`}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className={`w-5 h-5 ${active ? iconGlow : ""}`} />
                 <span>{label}</span>
               </button>
             );

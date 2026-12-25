@@ -120,6 +120,10 @@ Semua tabel menggunakan nama jamak/jelas tanpa singkatan membingungkan:
   - Search, filter kategori, dan pagination `/api/domains` dieksekusi murni di backend PostgreSQL, dipadukan dengan client-side in-memory cache dan invalidasi otomatis saat mutasi Admin.
   - **Preferensi Alur Revisi Pengguna:** Untuk revisi selanjutnya, langsung terapkan tanpa meminta konfirmasi `OKE TERAPKAN` terlebih dahulu.
 - **Log Pembaruan Resmi:**
+  - **2026-12-25 (Revisi Dark Security UI, Ikon Berwarna & Info Pengembang Paul D&D):**
+    - Perubahan tampilan penuh ke **Dark Security Mode** (`#090E17` / `#111827` / `#0B1120`) yang nyaman di mata dengan aksen keamanan Emerald, Sky, Amber, dan Violet.
+    - Pembaruan ikon navigasi bawah dengan warna hidup berbeda per tab (Beranda Emerald, Tes Sky, Filter Amber, Admin Violet) + efek glow lembut saat aktif.
+    - Pembaruan nama pengembang di footer menjadi **Paul D&D**.
   - **2026-12-25 (Revisi Keamanan, Kecepatan HP, Cache & Info Pengembang):**
     - Penambahan HTTP Security Headers (`CSP`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `HSTS`, `Permissions-Policy`, `Referrer-Policy`) di `next.config.ts`.
     - Penambahan Rate Limiting & Brute-Force Lockout (`src/lib/rate-limit.ts`) di `POST /api/admin/session` (maks 5x percobaan/menit, blokir 5 menit) dan `POST /api/checks`, serta penghapusan fallback secret di `src/lib/admin-auth.ts`.

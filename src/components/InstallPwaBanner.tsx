@@ -60,17 +60,17 @@ export function InstallPwaBanner() {
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+    <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-sm">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
             <SmartphoneIcon className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-900">
+            <p className="text-sm font-semibold text-slate-100">
               Pasang di Layar Utama HP
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Akses cepat seperti aplikasi Android tanpa Play Store
             </p>
           </div>
@@ -78,7 +78,7 @@ export function InstallPwaBanner() {
         <button
           type="button"
           onClick={handleInstallClick}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-emerald-700 active:scale-95"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition-all duration-200 hover:bg-emerald-400 active:scale-95"
         >
           <DownloadIcon className="w-4 h-4" />
           Install
@@ -86,14 +86,18 @@ export function InstallPwaBanner() {
       </div>
 
       {showManualHint && (
-        <div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-600 border border-slate-100">
+        <div className="mt-3 rounded-xl bg-[#0B1120] p-3 text-xs leading-relaxed text-slate-300 border border-slate-800">
           Jika tombol otomatis tidak muncul di browser Anda: ketuk ikon{" "}
-          <span className="font-semibold text-slate-900">titik tiga (⋮)</span>{" "}
-          di pojok kanan atas Chrome Android, lalu pilih{" "}
-          <span className="font-semibold text-slate-900">
+          <span className="font-semibold text-white">titik tiga (⋮)</span> di
+          pojok kanan atas Chrome Android, lalu pilih{" "}
+          <span className="font-semibold text-white">
             &ldquo;Tambahkan ke layar utama&rdquo;
           </span>{" "}
-          atau <span className="font-semibold text-slate-900">&ldquo;Install aplikasi&rdquo;</span>.
+          atau{" "}
+          <span className="font-semibold text-white">
+            &ldquo;Install aplikasi&rdquo;
+          </span>
+          .
         </div>
       )}
     </div>
